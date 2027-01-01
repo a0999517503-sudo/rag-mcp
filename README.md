@@ -135,10 +135,10 @@ The system generates detailed HTML reports including:
 1. Create a `.env` file in the project root:
 
 ```bash
-# AWS Configuration
+# AWS Configuration. Prefer an IAM role or configured AWS profile.
 AWS_REGION=region
-AWS_ACCESS_KEY_ID=your_access_key
-AWS_SECRET_ACCESS_KEY=your_secret_key
+# AWS_ACCESS_KEY_ID=your_access_key
+# AWS_SECRET_ACCESS_KEY=your_secret_key
 
 # Bedrock Configuration
 BEDROCK_MODEL_ID=anthropic.claude-3-sonnet-20240229-v1:0
@@ -161,10 +161,18 @@ MCP_ARGS=your_mcp_args
 
 2. Install Dependencies
 
-Using conda environment:
+Install the project's declared dependencies with pip:
 ```bash
-conda env create -f environment.yml
-conda activate rag-mcp
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+The chat-specific requirements file includes the root requirements file so the application and its AWS/MCP clients are installed consistently. AWS credentials can come from the standard boto3 provider chain (for example, an IAM role or configured profile); static access keys are optional but must be set as a pair. Set `KB_KNOWLEDGE_BASE_ID` and configure `MCP_COMMAND` / `MCP_ARGS` for the MCP server and filesystem directory you intend to expose. Do not commit populated `.env` files.
+
+Run the configuration checks without AWS access:
+```bash
+python -m unittest test.test_config -v
 ```
 
 ### Running Tests

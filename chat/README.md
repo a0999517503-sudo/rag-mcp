@@ -38,18 +38,19 @@ All configuration is managed through environment variables loaded from a `.env` 
 
 ```bash
 # AWS Bedrock Configuration (Required)
-AWS_ACCESS_KEY_ID=your_aws_access_key_here
-AWS_SECRET_ACCESS_KEY=your_aws_secret_key_here
 KB_KNOWLEDGE_BASE_ID=your_knowledge_base_id_here
+MCP_ARGS=-y,@modelcontextprotocol/server-filesystem,/path/to/allowed/directory
 ```
+
+AWS credentials are optional. Configure them through the AWS credential provider chain, or set both `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` only when static credentials are required.
 
 ### All Available Environment Variables
 
 ```bash
 # AWS Configuration
 AWS_REGION=us-east-1
-AWS_ACCESS_KEY_ID=your_aws_access_key_here
-AWS_SECRET_ACCESS_KEY=your_aws_secret_key_here
+# AWS_ACCESS_KEY_ID=
+# AWS_SECRET_ACCESS_KEY=
 
 # Bedrock Configuration
 BEDROCK_MODEL_ID=us.anthropic.claude-3-7-sonnet-20250219-v1:0
@@ -186,12 +187,12 @@ asyncio.run(main())
 
 ### MCP Configuration
 - `MCP_COMMAND`: MCP server command (default: npx)
-- `MCP_ARGS`: Command argument list, comma-separated (default: -y,@modelcontextprotocol/server-filesystem,/Users/xrre/Documents/SA/repos/rag-mcp)
+- `MCP_ARGS`: Command argument list, comma-separated (required for filesystem access)
 
 ### Knowledge Base Configuration
 - `KB_KNOWLEDGE_BASE_ID`: Knowledge base ID (required)
-- `KB_DATA_SOURCE_ID`: Data source ID (default: 3WHCQFIVXB)
-- `KB_S3_BUCKET`: S3 bucket name (default: rag-mcp-s3-source)
+- `KB_DATA_SOURCE_ID`: Data source ID (optional)
+- `KB_S3_BUCKET`: S3 bucket name (optional)
 
 ### Chat Configuration
 - `CHAT_MAX_TOOL_ROUNDS`: Maximum tool calling rounds (default: 5)

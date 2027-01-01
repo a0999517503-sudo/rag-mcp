@@ -26,11 +26,17 @@ class BedrockClient:
         """Lazy initialization of Bedrock client."""
         if self._client is None:
             try:
+                client_options = {
+                    'service_name': 'bedrock-runtime',
+                    'region_name': self.config.region_name,
+                }
+                if self.config.aws_access_key_id and self.config.aws_secret_access_key:
+                    client_options.update(
+                        aws_access_key_id=self.config.aws_access_key_id,
+                        aws_secret_access_key=self.config.aws_secret_access_key,
+                    )
                 self._client = boto3.client(
-                    service_name='bedrock-runtime',
-                    region_name=self.config.region_name,
-                    aws_access_key_id=self.config.aws_access_key_id,
-                    aws_secret_access_key=self.config.aws_secret_access_key
+                    **client_options
                 )
             except Exception as e:
                 raise BedrockError(f"Failed to initialize Bedrock client: {str(e)}")
@@ -65,8 +71,8 @@ class BedrockClient:
                 'modelId': model_id or self.config.default_model_id,
                 'messages': messages,
                 'inferenceConfig': {
-                    'maxTokens': max_tokens or self.config.max_tokens,
-                    'temperature': temperature or self.config.temperature
+                    'maxTokens': max_tokens if max_tokens is not None else self.config.max_tokens,
+                    'temperature': temperature if temperature is not None else self.config.temperature
                 }
             }
             
