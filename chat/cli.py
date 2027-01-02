@@ -7,7 +7,7 @@ import json
 import logging
 import click
 
-from .config import ChatConfig, BedrockConfig, MCPConfig, KnowledgeBaseConfig, load_config
+from .config import ChatConfig
 from .chat_manager import ChatManager
 from .exceptions import ChatError
 
@@ -46,8 +46,7 @@ def chat(model, temperature, max_tokens, mcp_command, mcp_args, kb_id, max_tool_
         logging.getLogger().setLevel(logging.DEBUG)
     
     try:
-        # Load base configuration from environment variables
-        config = load_config()
+        config = ChatConfig()
         
         # Override with command line arguments if provided
         if model:
@@ -66,16 +65,18 @@ def chat(model, temperature, max_tokens, mcp_command, mcp_args, kb_id, max_tool_
             config.max_tool_rounds = max_tool_rounds
         if disable_auto_tools:
             config.enable_auto_tool_calling = False
-            
+
+        config.validate()
+
         # Use the model from config for display
         model_id = config.bedrock.default_model_id
         
     except ValueError as e:
         click.echo(f"❌ Configuration Error: {str(e)}")
         click.echo("\nPlease set the required environment variables:")
-        click.echo("- AWS_ACCESS_KEY_ID")
-        click.echo("- AWS_SECRET_ACCESS_KEY") 
         click.echo("- KB_KNOWLEDGE_BASE_ID")
+        click.echo("- Configure AWS credentials (environment, profile, or IAM role)")
+        click.echo("- Configure MCP_COMMAND and MCP_ARGS for the MCP server and allowed directory")
         click.echo("\nSee README.md for complete environment variable documentation.")
         return
     except Exception as e:

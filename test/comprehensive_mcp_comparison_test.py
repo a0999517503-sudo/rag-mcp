@@ -473,7 +473,7 @@ class ComprehensiveMCPTest:
                 'expected_tools': ['read_file']
             },
             {
-                'query': f'Search for files containing "test_file" in directory /Users/xrre/Documents/SA/repos/rag-mcp',
+                'query': f'Search for files containing "test_file" in the allowed test directory',
                 'expected_tools': ['search_files']
             },
             {
